@@ -1,4 +1,4 @@
-Bard Bot is a Discord bot designed to support players of roleplaying Discord servers using various commands. It can be thought of as a narrator that tells of your glorious tales!
+Bard Bot is a Discord bot designed to support players of roleplaying Discord servers through the use of various commands. It can be thought of as a narrator that tells of your glorious tales!
 
 The main incarnation of the bot is called [Jaskier](https://witcher.fandom.com/wiki/Dandelion/Netflix_series) but anyone can take the code and use it to [host their own bot](https://github.com/Shepard/bardbot/blob/master/README.md#running-the-bot-yourself).
 
@@ -6,7 +6,7 @@ The main incarnation of the bot is called [Jaskier](https://witcher.fandom.com/w
 
 ### Bookmarks
 
-One of the main features to support roleplay is to create a bookmark to a message. The idea is that as you head into another session of roleplay you create a bookmark to the beginning of it. The bot will post a message for this bookmark to a specific channel and that bookmark will point right at your message at the beginning of your roleplay session. This creates an overview of all the sessions that happened (some might even happen in parallel in different channels) and helps people catch up easily later on.
+One of the main features to support roleplay is to create a bookmark that is linked to a message. The idea is that as you head into another session of roleplay, you create a bookmark to the beginning of it. The bot will post a message for this bookmark to a specific channel and that bookmark will point right at your message at the beginning of your roleplay session. This creates an overview of all the sessions that happened (some might even happen in parallel in different channels) and helps people catch up easily later on.
 
 There are two ways to create bookmarks.
 
@@ -15,7 +15,7 @@ The `/bookmark` command can be used to create a bookmark as you start a roleplay
 Another way to create bookmarks is via a context menu. This is only available in the desktop version of Discord for now. Right-click any message and select "Apps" -> "Bookmark". The bot will now create a message in the bookmarks channel, same as with the `/bookmark` command, but using the text of the message you clicked on as the event text of the bookmark.
 The main purpose of creating bookmarks this way is to be able to create them after the fact. For example if someone forgot to start their session with the `/bookmark` command or you think there needs to be an additional bookmark to a message that others didn't consider bookmark-worthy.
 
-A word of warning: Following the links to messages works well on the desktop. In the mobile apps it's unfortunately unreliable. It always takes you to the correct channel but often doesn't jump to the message. We can only hope that Discord fixes this in the future.
+A word of warning: While the link created directs members to the corresponding message well on desktop - on mobile versions of Discord this is not always the case. You will be directed to the correct channel but not always to the direct message. We can only hope that Discord fixes this in the future.
 
 ### Go to
 
