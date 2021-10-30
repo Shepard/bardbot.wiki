@@ -1,5 +1,3 @@
-# Overview
-
 Bard Bot is a Discord bot designed to support players of roleplaying Discord servers using various commands. It can be thought of as a narrator that tells of your glorious tales!
 
 The main incarnation of the bot is called [Jaskier](https://witcher.fandom.com/wiki/Dandelion/Netflix_series) but anyone can take the code and use it to [host their own bot](https://github.com/Shepard/bardbot/blob/master/README.md#running-the-bot-yourself).
