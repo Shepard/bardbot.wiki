@@ -63,7 +63,7 @@ Note that this requires role-play channels to be [set up by the server admin](#c
 
 Even in narrative-driven role-play, randomness can make things more fun by bringing in an element of uncertainty, whether you let your character decide between two options at the flip of a coin or roll some dice to decide the extent of an action.
 
-`/cointoss` does just that: The bot flips a coin and tells you if it landed on heads or tails.
+`/coin` does just that: The bot flips a coin and tells you if it landed on heads or tails.
 
 `/roll` lets you roll some dice. Using the parameter `notation` you tell it how many dice you want to roll and what number of faces the dice should have.
 
