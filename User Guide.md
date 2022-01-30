@@ -102,6 +102,17 @@ The `/config` command lets you change the configuration of the bot in your serve
 
 Some commands like `/bookmark` only become available once you configured the necessary options for them. It might happen that something gets messed up and the commands do not become available. In this case you can call `/refresh-commands` to attempt to fix this.
 
+### Setting a server language
+
+The bot's "interface" has been translated to some of the languages supported by Discord, namely English (UK), English (US) and German. For now this only applies to the messages the bot sends. Translation of command names and descriptions will happen once Discord releases support for that.
+
+Messages sent by the bot that are only visible to a single user will send the message in that user's language, if available in the bot, and in English otherwise.
+Messages sent to the server for everyone to see are in the server's language, if available, and will also fall back to English otherwise.
+
+Generally, Discord servers are set to the language "English, US". Changing this is not possible for regular servers, only for community servers. To work around this, the bot has a server language setting of its own that is stored in the bot rather than in Discord, and can therefore be changed by server admins via commands. Setting this will override the server's language stored in Discord when it comes to the bot sending messages to the server.
+
+- `/config set` provides an option "language" which you can use to change the server language in the bot. The command will automatically provide a list of all languages it supports, for you to choose from.
+
 ### Configuring alternate characters
 
 In order to let users use alternate characters, an admin first needs to create some. This is what the `/config-alt` command is for. Like `/config`, it is only available to users who have a role with the "Administrator" permission in the server.
