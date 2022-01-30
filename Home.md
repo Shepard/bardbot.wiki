@@ -9,4 +9,4 @@ The main incarnation of the bot is called [Jaskier](https://witcher.fandom.com/w
 
 - [[User Guide]] - Manual for commands and configuration of the bot
 - [[Roadmap]] - What features are coming to Bard Bot?
-- [[Role-play on Discord]] - General thoughts on how to set up a role-playing community on Discord
+- [[Roleplay on Discord]] - General thoughts on how to set up a role-playing community on Discord
