@@ -104,7 +104,7 @@ Some commands like `/bookmark` only become available once you configured the nec
 
 ### Setting a server language
 
-The bot's "interface" has been translated to some of the languages supported by Discord, namely English (UK), English (US) and German. For now this only applies to the messages the bot sends. Translation of command names and descriptions will happen once Discord releases support for that.
+The bot's "interface" has been translated to some of the languages supported by Discord, namely English (UK), English (US), Spanish and German. For now this only applies to the messages the bot sends. Translation of command names and descriptions will happen once Discord releases support for that.
 
 Messages sent by the bot that are only visible to a single user will send the message in that user's language, if available in the bot, and in English otherwise.
 Messages sent to the server for everyone to see are in the server's language, if available, and will also fall back to English otherwise.
