@@ -9,7 +9,7 @@ There are two ways to create bookmarks.
 
 The `/bookmark` command can be used to create a bookmark as you start a role-play session (or whenever else you feel like you need to). It needs to be followed with some text that describes the event currently happening. The command will trigger the bot to create a message in the current channel where it just prints out the text you gave it. It will also post a message to a specific bookmarks channel; that message will contain a link to the message in the current channel and also show the event text again. This way you can easily jump to the point in the conversation where the command was used later on.
 
-Another way to create bookmarks is via a context menu. This is only available in the desktop version of Discord for now. Right-click any message and select "Apps" -> "Bookmark". The bot will now create a message in the bookmarks channel, same as with the `/bookmark` command, but using the text of the message you clicked on as the event text of the bookmark.
+Another way to create bookmarks is via a context menu. Right-click any message (or long press on mobile) and select "Apps" -> "Bookmark". The bot will now create a message in the bookmarks channel, same as with the `/bookmark` command, but using the text of the message you clicked on as the event text of the bookmark.
 The main purpose of creating bookmarks this way is to be able to create them after the fact. For example if someone forgot to start their session with the `/bookmark` command or you think there needs to be an additional bookmark to a message that others didn't consider bookmark-worthy.
 
 A word of warning: While the link created directs members to the corresponding message well on desktop - on mobile versions of Discord this is not always the case. You will be directed to the correct channel but not always to the direct message. We can only hope that Discord fixes this in the future.
@@ -68,7 +68,7 @@ It only supports basic versions of this notation like "d6" (roll a single 6-side
 
 This is not necessarily a role-play-supporting feature but more a fun thing that comes with it.
 
-Has someone said something remarkable or funny that you want to preserve for posteriority? You can do so by right-clicking their message and selecting "Apps" -> "Quote". As with the bookmark context menu feature, this is only available in the desktop version of Discord.
+Has someone said something remarkable or funny that you want to preserve for posteriority? You can do so by right-clicking their message (long press on mobile) and selecting "Apps" -> "Quote".
 The bot will create a message in a specific channel for collecting quotes where it cites the message you clicked on and also links to it.
 
 Using the quote feature requires the server admin to do some initial [setup](#channel-setup) on the server.
@@ -79,9 +79,9 @@ Discord lets people change their nicknames per server. This creates some fun opp
 
 The `/names` command creates a snapshot of (almost) everyone's current server nicknames: It posts a message with a line for each user (that has set a server nickname that is different from their user's nickname), where each line shows the current nickname of that user along with a "mention" of that user which works as a link to their profile and also auto-updates to whatever their server nickname currently is. That way you can compare the past (the point in time where the command was used) to the present.
 
-### Little helpers: Delete and Who dunnit
+### Little helpers: Edit, Delete and Who dunnit
 
-If you send a message by mistake in Discord or made a typo, this can easily be fixed by editing or deleting your message. If you triggered the bot to send a message however, these means are not available. To work around this, a "Delete" option is available under "Apps" in the context menu of messages (in the desktop client only for now). This lets you delete messages sent by the bot on your behalf (quotes and bookmarks created by you, the bot's reply to `/bookmark`, `/narrate`, `/names` and `/goto`, the message in the destination channel associated with `/goto` and `/alt` messages) as well as quotes that weren't created by you but where you were quoted (for the sake of fairness).
+If you sent a message by mistake in Discord or made a typo, this can easily be fixed by editing or deleting your message. If you triggered the bot to send a message however, these means are not available. To work around this, "Edit" and "Delete" options are available under "Apps" in the context menu of messages. "Edit" lets you edit some of the messages sent by the bot on your behalf (`/narrate` and `/alt` messages). After selecting it, a dialog will open with a text field where you can change the text of the message you selected. "Delete" works on a few more types of messages: quotes and bookmarks created by you, the bot's reply to `/bookmark`, `/narrate`, `/names` and `/goto`, the message in the destination channel associated with `/goto` and `/alt` messages, as well as quotes that weren't created by you but where you were quoted (for the sake of fairness).
 
 In a similar vein, since messages sent by the bot aren't always connected to a user in an obvious way, you might want to find out who made the bot send a message. This is mostly needed for bookmarks and quotes and `/alt` messages where you can't see the user who used the command above the message.
 The "Who dunnit?" option, also under "Apps" in the context menu for messages, will figure this out for you and reply with a message (only visible to you) telling you who triggered the bot to send a message.
