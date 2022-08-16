@@ -12,8 +12,6 @@ The `/bookmark` command can be used to create a bookmark as you start a role-pla
 Another way to create bookmarks is via a context menu. Right-click any message (or long press on mobile) and select "Apps" -> "Bookmark". The bot will now create a message in the bookmarks channel, same as with the `/bookmark` command, but using the text of the message you clicked on as the event text of the bookmark.
 The main purpose of creating bookmarks this way is to be able to create them after the fact. For example if someone forgot to start their session with the `/bookmark` command or you think there needs to be an additional bookmark to a message that others didn't consider bookmark-worthy.
 
-A word of warning: While the link created directs members to the corresponding message well on desktop - on mobile versions of Discord this is not always the case. You will be directed to the correct channel but not always to the direct message. We can only hope that Discord fixes this in the future.
-
 Using the bookmark feature requires the server admin to do some initial [setup](#channel-setup) on the server.
 
 ### Linking threads across channels: Go to
@@ -23,8 +21,6 @@ As you write down a thread of lore (not a thread in the Discord sense) and role-
 The `/goto` command is a feature that helps you create this connection between channels as one or more players transition from one channel to another. In combination with bookmarks it lets people follow threads of role-play much easier. Use the command in the channel that you are "leaving". With the `destination` parameter you name the destination channel that your character wants to "go to". With the `action` parameter you can optionally add some flavour text to describe the action of leaving.
 
 The command will trigger the bot to post two messages: one in the current channel and one in the destination channel. It will connect these two messages by putting links in them that point to the other message.
-
-As with the bookmarks, goto messages have the same problem of links not working very well in Discord's mobile apps.
 
 ### Narrating
 
