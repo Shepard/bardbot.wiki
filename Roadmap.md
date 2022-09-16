@@ -13,9 +13,4 @@ I still have plans and ideas for how to extend the bot in the future. Any input 
 
 ## Other changes to the bot
 
-- Editing bot messages: Discord is working on letting bots open modal dialogs with text fields. I might be able to use this to let users edit certain messages sent by the bot (e.g. `/narrate` or `/bookmark` replies), instead of having to delete and re-send the message. This is especially useful if more messages have already been posted after the one you want to change, so deleting and re-creating it is not an option.
-- Uploading alt avatars: Discord is working on letting users upload attachments when using commands. I can use that for `/config-alt` to let users upload their avatar images instead of having to provide a URL.
-- Internationalisation: The bot's commands and message texts will be translated to a few other languages. I'm just waiting for Discord to add support for this (which should arrive soon).
-- Command permissions: Discord will soon release a new permission system for commands. This will make it easier to restrict commands like `/config` to users with certain permissions (without requiring the server owner to have a role with the admin permission). It will also let server owners change who can use commands. For example they could allow users with a certain role to use `/config-alt` for creating alternate characters.
-- Simplify configuration with modal dialogs containing forms, once Discord added support for those.
 - Make sure the bot is ready to be used on other servers / many servers, depending on how popular it gets.
