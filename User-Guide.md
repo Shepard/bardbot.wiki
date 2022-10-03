@@ -82,9 +82,15 @@ If you sent a message by mistake in Discord or made a typo, this can easily be f
 In a similar vein, since messages sent by the bot aren't always connected to a user in an obvious way, you might want to find out who made the bot send a message. This is mostly needed for bookmarks and quotes and `/alt` messages where you can't see the user who used the command above the message.
 The "Who dunnit?" option, also under "Apps" in the context menu for messages, will figure this out for you and reply with a message (only visible to you) telling you who triggered the bot to send a message.
 
+### Playing interactive stories
+
+Users can create their own interactive stories which can be played through this bot. Since this is the largest and most complex feature, it is [described on its own page](Interactive-Stories.md).
+
 ## Configuring the bot on a server
 
 Once the bot has joined your server, there are a few steps you should take to unlock all of its features.
+
+[Configuring stories](Interactive-Stories.md#adding-stories-to-your-server) is discussed on a separate page.
 
 ### Channel setup
 
