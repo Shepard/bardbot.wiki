@@ -84,13 +84,13 @@ The "Who dunnit?" option, also under "Apps" in the context menu for messages, wi
 
 ### Playing interactive stories
 
-Users can create their own interactive stories which can be played through this bot. Since this is the largest and most complex feature, it is [described on its own page](Interactive-Stories.md).
+Users can create their own interactive stories which can be played through this bot. Since this is the largest and most complex feature, it is [[described on its own page|Interactive Stories]].
 
 ## Configuring the bot on a server
 
 Once the bot has joined your server, there are a few steps you should take to unlock all of its features.
 
-[Configuring stories](Interactive-Stories.md#adding-stories-to-your-server) is discussed on a separate page.
+[[Configuring stories|Interactive Stories#adding-stories-to-your-server]] is discussed on a separate page.
 
 ### Channel setup
 
