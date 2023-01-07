@@ -205,11 +205,11 @@ In many of those situations the playthrough will be stopped for the user as the 
 
 ## Adding stories to your server
 
-As a server admin, you can add stories to a server using the `/config-story` commands. Technically everyone with the "Manage Server" permission can do this - or anyone who has been given access to the command in the server's "Integrations" settings.
+As a server admin, you can add stories to a server using the `/manage-stories` commands. Technically everyone with the "Manage Server" permission can do this - or anyone who has been given access to the command in the server's "Integrations" settings.
 
 ### Uploading stories
 
-To add a new story, you first need a story file in [compiled/exported `.json` format](#exporting). `/config-story create` lets you upload a story file to create a story. The first parameter `ink-file` is for attaching the story file.
+To add a new story, you first need a story file in [compiled/exported `.json` format](#exporting). `/manage-stories create` lets you upload a story file to create a story. The first parameter `ink-file` is for attaching the story file.
 
 The second, optional, parameter `editor` lets you set the editor of the story. This is usually the same person as the author. The role of the editor is twofold: they will be allowed to see and playtest the story before it is published (as will you), and they will receive reports by the bot about any problems in the story that come up during play. Set this to whoever created the story file. If you leave this parameter empty, it defaults to you.
 
@@ -217,14 +217,14 @@ Once uploaded, the bot will check a few things: the [upload limit of 10 MB](#lim
 
 Not that the titles of the stories in your server need to be unique. Also, you can only have up to 25 stories in a server.
 
-Once you're ready to publish the story (if the editor has playtested it enough), you can do this by pressing the "Publish story" button. Publishing a story makes it appear in lists for every server member when using the `/story` command. It will also make a public post in the channel where the button was pressed, which lets users see that the story exists and provides a button for them to easily start playing it. If you don't want this post to appear in the channel where you started creating the story, you can use the command `/config-story show` in the desired channel, select your story and then use the publish button in the reply that appears.
+Once you're ready to publish the story (if the editor has playtested it enough), you can do this by pressing the "Publish story" button. Publishing a story makes it appear in lists for every server member when using the `/story` command. It will also make a public post in the channel where the button was pressed, which lets users see that the story exists and provides a button for them to easily start playing it. If you don't want this post to appear in the channel where you started creating the story, you can use the command `/manage-stories show` in the desired channel, select your story and then use the publish button in the reply that appears.
 
 ### Viewing and managing existing stories
 
-`/config-story show` will list all stories that exist on the server and that at least have a title (so they are either in the "testing" stage or already published). You can use the `title` parameter of the command to see details about a specific story or you can use the select menu below the list to get the same thing.
+`/manage-stories show` will list all stories that exist on the server and that at least have a title (so they are either in the "testing" stage or already published). You can use the `title` parameter of the command to see details about a specific story or you can use the select menu below the list to get the same thing.
 
 The detailed view has some administrative buttons. You can change its metadata. If the story is in testing, you can start a playtest or publish it. And finally, you can delete the story. Stories in testing will be deleted immediately by pressing the button. Stories that have already been published are a bit more protected. The story will initially be hidden once you press the button, and all plays by users will be stopped. You will be provided with an undo button which will bring the story back. If you don't undo the delete, the story will be properly deleted after about a day. Note that the story's title is still reserved during that time, so you can't upload another story with the same title until it is fully deleted. You also can't create additional stories if you're at the limit of 25, until the story is fully deleted.
 
 ### Editing existing stories
 
-Finally, `/config-story edit` lets you edit the story: you can replace its story file (if the editor provided you with a fixed one after playtesting for example) and you can change the editor. Replacing the story file will stop all running plays (as they might otherwise end up in an invalid state). Replacing the story file or changing the editor will also reset reports for the story, so already [reported problems](#finding-out-about-problems) will be reported again.
+Finally, `/manage-stories edit` lets you edit the story: you can replace its story file (if the editor provided you with a fixed one after playtesting for example) and you can change the editor. Replacing the story file will stop all running plays (as they might otherwise end up in an invalid state). Replacing the story file or changing the editor will also reset reports for the story, so already [reported problems](#finding-out-about-problems) will be reported again.

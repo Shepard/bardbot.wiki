@@ -36,7 +36,7 @@ But sometimes you want to play more than one character - you will have secondary
 The alternate character system lets you do that: `/alt` will let you speak as another character. It will make the bot send a message that looks like it was sent by someone with a different name and avatar. Using the parameter `name` you can choose the alternate character to use and the parameter `message` contains the message you want to send.
 
 Obviously sending messages under different names and avatars would create opportunities for spamming that cannot be traced to a person. Therefore this feature has some restrictions and the bot provides means to [trace the messages back](#little-helpers-delete-and-who-dunnit) anyway.
-First of all the characters to be used have to be [created by a server admin](#configuring-alternate-characters) first. Each alternate character is only usable by a specific user or by a Discord role.
+First of all the characters to be used have to be [created by a server admin](#managing-alternate-characters) first. Each alternate character is only usable by a specific user or by a Discord role.
 Additionally, alternate characters can only be used in role-play channels (so this feature requires the server admin to do some initial [setup](#channel-setup) on the server to define which channels are role-play channels).
 
 ### Finding characters: Where
@@ -90,7 +90,7 @@ Users can create their own interactive stories which can be played through this 
 
 Once the bot has joined your server, there are a few steps you should take to unlock all of its features.
 
-[[Configuring stories|Interactive Stories#adding-stories-to-your-server]] is discussed on a separate page.
+[[Managing stories|Interactive Stories#adding-stories-to-your-server]] is discussed on a separate page.
 
 ### Channel setup
 
@@ -115,11 +115,11 @@ Generally, Discord servers are set to the language "English, US". Changing this 
 
 - `/config set` provides an option "language" which you can use to change the server language in the bot. The command will automatically provide a list of all languages it supports, for you to choose from.
 
-### Configuring alternate characters
+### Managing alternate characters
 
-In order to let users use alternate characters, an admin first needs to create some. This is what the `/config-alt` command is for. Like `/config`, it is only available to users who have a role with the "Administrator" permission in the server.
+In order to let users use alternate characters, an admin first needs to create some. This is what the `/manage-alts` command is for. Like `/config`, it is only available to users who have a role with the "Administrator" permission in the server.
 
-- `/config-alt add` lets you add an alternate character. You need to supply a `name` (the nickname that will show with posts of the alt) and define who can use it via the `usable-by` parameter which can be set to either a single user in the server or a Discord role of users to make it available to multiple people. Optionally you can define the avatar that the alt will be shown with using the `avatar-url` parameter which needs to be set to a URL of an image uploaded somewhere on the Web. Make sure to pick an image with small dimensions to reduce the amount of data users need to load, ideally something between 100 and 300 pixels in each dimension. If you don't set an avatar during creation of the alt, the bot will randomly pick an image from a predefined set of classical portrait paintings.
-- `/config-alt edit` lets you change information of a previously created alt. The `name` parameter is used to identify which alt you want to edit. All other parameters are optional and will only adjust the alt if provided. `new-name` lets you change the name of the alt, `usable-by` will change who can use it and `avatar-url` lets you set a new avatar. Messages previously sent by this alt are not affected by these changes and will keep their name and avatar.
-- `/config-alt delete` lets you delete an alt identified by the `name` parameter. It will not be usable anymore in the future but existing messages sent by it so far remain untouched.
-- `/config-alt show` will let you see which alts currently exist. If you provide a `name` it will show you all configured details of that alt. If you don't, it will show a list of all alt names that exist on the server.
+- `/manage-alts add` lets you add an alternate character. You need to supply a `name` (the nickname that will show with posts of the alt) and define who can use it via the `usable-by` parameter which can be set to either a single user in the server or a Discord role of users to make it available to multiple people. Optionally you can define the avatar that the alt will be shown with using the `avatar-url` parameter which needs to be set to a URL of an image uploaded somewhere on the Web. Make sure to pick an image with small dimensions to reduce the amount of data users need to load, ideally something between 100 and 300 pixels in each dimension. If you don't set an avatar during creation of the alt, the bot will randomly pick an image from a predefined set of classical portrait paintings.
+- `/manage-alts edit` lets you change information of a previously created alt. The `name` parameter is used to identify which alt you want to edit. All other parameters are optional and will only adjust the alt if provided. `new-name` lets you change the name of the alt, `usable-by` will change who can use it and `avatar-url` lets you set a new avatar. Messages previously sent by this alt are not affected by these changes and will keep their name and avatar.
+- `/manage-alts delete` lets you delete an alt identified by the `name` parameter. It will not be usable anymore in the future but existing messages sent by it so far remain untouched.
+- `/manage-alts show` will let you see which alts currently exist. If you provide a `name` it will show you all configured details of that alt. If you don't, it will show a list of all alt names that exist on the server.
