@@ -102,7 +102,7 @@ The `/config` command lets you change the configuration of the bot in your serve
 - `/config remove role-play-channel` lets you remove a channel from the list of role-play channels again. It has the same optional `channel` parameter.
 - `/config show` shows you the current state of the configuration (reply only visible to you).
 
-Some commands like `/bookmark` only become available once you configured the necessary options for them. It might happen that something gets messed up and the commands do not become available. In this case you can call `/refresh-commands` to attempt to fix this.
+Some commands like `/bookmark` only become available once you configured the necessary options for them.
 
 ### Setting a server language
 
