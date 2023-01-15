@@ -69,15 +69,9 @@ The bot will create a message in a specific channel for collecting quotes where 
 
 Using the quote feature requires the server admin to do some initial [setup](#channel-setup) on the server.
 
-### Capturing and preserving server nicknames
-
-Discord lets people change their nicknames per server. This creates some fun opportunities for role-play. Not only can you change your nickname to that of your character on that server, but you can also take on different roles entirely.
-
-The `/names` command creates a snapshot of (almost) everyone's current server nicknames: It posts a message with a line for each user (that has set a server nickname that is different from their user's nickname), where each line shows the current nickname of that user along with a "mention" of that user which works as a link to their profile and also auto-updates to whatever their server nickname currently is. That way you can compare the past (the point in time where the command was used) to the present.
-
 ### Little helpers: Edit, Delete and Who dunnit
 
-If you sent a message by mistake in Discord or made a typo, this can easily be fixed by editing or deleting your message. If you triggered the bot to send a message however, these means are not available. To work around this, "Edit" and "Delete" options are available under "Apps" in the context menu of messages. "Edit" lets you edit some of the messages sent by the bot on your behalf (`/narrate` and `/alt` messages). After selecting it, a dialog will open with a text field where you can change the text of the message you selected. "Delete" works on a few more types of messages: quotes and bookmarks created by you, the bot's reply to `/bookmark`, `/narrate`, `/names` and `/goto`, the message in the destination channel associated with `/goto` and `/alt` messages, as well as quotes that weren't created by you but where you were quoted (for the sake of fairness).
+If you sent a message by mistake in Discord or made a typo, this can easily be fixed by editing or deleting your message. If you triggered the bot to send a message however, these means are not available. To work around this, "Edit" and "Delete" options are available under "Apps" in the context menu of messages. "Edit" lets you edit some of the messages sent by the bot on your behalf (`/narrate` and `/alt` messages). After selecting it, a dialog will open with a text field where you can change the text of the message you selected. "Delete" works on a few more types of messages: quotes and bookmarks created by you, the bot's reply to `/bookmark`, `/narrate` and `/goto`, the message in the destination channel associated with `/goto` and `/alt` messages, as well as quotes that weren't created by you but where you were quoted (for the sake of fairness).
 
 In a similar vein, since messages sent by the bot aren't always connected to a user in an obvious way, you might want to find out who made the bot send a message. This is mostly needed for bookmarks and quotes and `/alt` messages where you can't see the user who used the command above the message.
 The "Who dunnit?" option, also under "Apps" in the context menu for messages, will figure this out for you and reply with a message (only visible to you) telling you who triggered the bot to send a message.
