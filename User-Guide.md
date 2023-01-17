@@ -37,7 +37,7 @@ The alternate character system lets you do that: `/alt` will let you speak as an
 
 Obviously sending messages under different names and avatars would create opportunities for spamming that cannot be traced to a person. Therefore this feature has some restrictions and the bot provides means to [trace the messages back](#little-helpers-delete-and-who-dunnit) anyway.
 First of all the characters to be used have to be [created by a server admin](#managing-alternate-characters) first. Each alternate character is only usable by a specific user or by a Discord role.
-Additionally, alternate characters can only be used in role-play channels (so this feature requires the server admin to do some initial [setup](#channel-setup) on the server to define which channels are role-play channels).
+Additionally, alternate characters can only be used in role-play channels or threads within those channels (so this feature requires the server admin to do some initial [setup](#channel-setup) on the server to define which channels are role-play channels).
 
 ### Finding characters: Where
 
