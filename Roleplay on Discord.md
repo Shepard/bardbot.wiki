@@ -19,8 +19,9 @@ The general chatting channel quickly became too busy with lore. Eventually it wa
 
 The general layout is now like this: There are categories representing larger areas in the world. Within those categories are individual channels for smaller parts of those areas. So a category can be e.g. a town and the channels are different parts of that town or even individual houses. Or a category can even be a whole other dimension. This way, all the role-play that happens is very clearly tied to specific locations in the world which makes it easy to follow and makes sure that different threads of the story don't get in each others way too much.
 
-This layout works well for us because our story mainly revolves around a fixed set of locations that are described in more detail in our world-building documents. It probably does not work as well for role-playing communities where players go on adventures through the world a lot and constantly visit different or new locations that are not described in detail. For those scenarios a few channels that are free for all kinds of role-play might work better. Or a mixture of the two approaches.
-Discord threads could probably work for more short-lived locations but we have not explored their use for that on our server.
+This layout works well for us because our story mainly revolves around a fixed, recurring set of locations that are described in more detail in our world-building documents. It probably does not work as well for role-playing communities where players go on adventures through the world a lot and constantly visit different or new locations that are not described in detail. For those scenarios a few channels that are free for all kinds of role-play might work better. Or a mixture of the two approaches.
+
+Other servers had success using Discord's threads for those scenarios. They work well for more short-lived locations. Community servers can also make use of forum channels and rely entirely on threads for locations. In forum channels you can have long-lived threads that you can show-case with titles, tags and an image in the overview, which provides a nice visual way of showing locations.
 
 Don't worry too much about getting the channel layout perfect from the get-go. We did not add all locations of our world as channels from the start. Instead we added more as we needed them for the story. It's ok if something was acted out in a channel that doesn't quite match the actual location that the story is supposed to be happening in. It's ok to split off channels for smaller locations later on. Let it be a process.
 
@@ -40,7 +41,7 @@ We have no fixed rules for how role-play works on our server. Rather it is just 
 
 ### Messages as role-play
 
-In general we assume that all messages posted in role-play channels are in-character role-play. There is one exception that occasionally pops up: When someone quickly has to leave in the middle of a role-play session with other people, they might send a message with crossed out text to explain that in the channel. Of course they could also send a message in a more general chatting channel but this way it's more in context and easier for the other players to notice.
+In general we assume that all messages posted in role-play channels are in-character role-play. There is one exception that occasionally pops up: When someone quickly has to leave in the middle of a role-play session with other people, they might send an out-of-character message with crossed out text to explain that in the channel (could also be text in parentheses). Of course they could also send a message in a more general chatting channel but this way it's more in context and easier for the other players to notice.
 
 > ~~Oops, gotta go, I'll be back later to continue, sorry folks!~~
 
@@ -48,9 +49,11 @@ The audience observing the role-play but not currently taking part in it does no
 
 When conversations happen in role-play, people don't always wait for replies after every line they write, so sometimes you might want to react to an earlier message that was sent. Using Discord's reply features for out-of-order replies or having multiple conversation threads is generally fine for us. We don't go overboard with it though: We don't reply to older messages and don't have lots of conversations happening at the same time within a channel.
 
+Apart from just writing in text messages, the role-play can be spiced up a lot by making use of Discord's ability to post images, gifs, sound files, videos. Some players use this for alert sounds for example or to set the mood. Gifs are an obvious choice for us to show action in a scene. A talented artist who can speed-draw can even enhance their role-play with live drawings _while interacting with other characters_.
+
 ### Styles
 
-The role-play consists of a mixture of 3rd person narration and speech. There are various ways of how to distinguish the two. Most people on the server use messages with regular text as speech of their character and text in italics as narration. Let's call this the "chat style". This usually happens in present tense. It might have its roots in the fact that Discord has an IRC-style `/me` command that does nothing but format the text in italics (similar to how Twitch does that command). And on IRC, where it originated, that command is used for describing your actions from 3rd person.
+The role-play consists of a mixture of 3rd person narration and speech. There are various ways of how to distinguish the two. Most people on the server use messages with regular text as speech of their character and text in italics as narration. Let's call this the "chat style". This usually happens in present tense. It might have its roots in the fact that Discord has an IRC-style `/me` command that does nothing but format the text in italics (similar to how Twitch does that command). And on IRC, where it originated, that command is used for describing your actions in 3rd person.
 
 > _Mish looks shocked._ Hey now, you can't do that! _they gasp._
 
@@ -78,3 +81,9 @@ Before I added this feature, people often used formatting as a way to distinguis
 > **Sir, the troops are ready.**
 >
 > Excellent!
+
+### Groups
+
+We still use roles to represent factions or groups in our world. They don't necessarily need any rights attached in the server configuration but can just act as another detail in presenting your character in your profile.
+
+One actual use they might have though, if you use Bard Bot, is for restricting who is able to use which alternate characters.
