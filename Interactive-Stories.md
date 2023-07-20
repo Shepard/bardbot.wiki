@@ -101,28 +101,54 @@ If you're doing multi-line blockquotes with `>>>` Discord will turn the rest of 
 
 ### Characters
 
-Good stories have not only narration but also conversations between characters. In a video game, you will often see a big overlay of the character's portrait when they're talking. To convey a similar feeling, the bot supports some additional syntax to make character speech stand out a bit more. It will be shown in a box, what's known as an "embed" in Discord - you might know this from link previews. The box will show the character's name and optionally a little profile picture and a colour line at the side. To get an idea for how this will look, you can use the [Discord Embed Builder](https://autocode.com/tools/discord/embed-builder/) tool, open up the "Embed" section, select a colour, open the "Author" section and type in a name and an icon_url.
+Good stories have not only narration but also conversations between characters. In a video game, you will often see a big overlay of the character's portrait when they're talking. To convey a similar feeling, the bot supports some additional syntax to make character speech stand out a bit more. It will be shown in a box, what's known as an "embed" in Discord - you might know this from link previews.
+By default, the box will show the character's name and optionally a little profile picture and a colour line at the side. To get an idea for how this will look, you can use the [Discord Embed Builder](https://autocode.com/tools/discord/embed-builder/) tool, open up the "Embed" section, select a colour, open the "Author" section and type in a name and an icon_url.
 
-First, you need to define the characters you want to use in your story. This is done via a `character` global tag at the beginning of your story file. Characters need at least a name and can additionally have an image and a colour. These are listed behind the tag separated by spaces.
+First, you need to define the characters you want to use in your story. This is done via a `character` global tag at the beginning of your story file. Characters need at least an identifier and a name and can additionally have an image and a colour. These are listed behind the tag separated by commas.
 
-If the name contains spaces, surround it with double quotes. For the image, you need to provide a URL to an image file. Just like for [embedding images](#embedding-images) you need to escape some characters in the URL. The colour is defined as a hexadecimal colour value. It's easiest to use the colour picker in the Embed Builder tool and copy the value over. You _can_ write it with a `#` in front, however because that's special **ink** syntax, it needs to be escaped as `\#`, so it's easiest to just leave that out.
+For the image, you need to provide a URL to an image file. Just like for [embedding images](#embedding-images) you need to escape some characters in the URL. The colour is defined as a hexadecimal colour value. It's easiest to use the colour picker in the Embed Builder tool and copy the value over. You _can_ write it with a `#` in front, however because that's special **ink** syntax, it needs to be escaped as `\#`, so it's easiest to just leave that out.
 
 Examples:
 
 ```
-# character: Doctor
-# character: "Darth Vader" 000
-# character: "Elizabeth II" https:/\/upload.wikimedia.org/wikipedia/commons/6/66/Queen_Elizabeth_II_on_3_June_2019.jpg \#9cc6c5
+# character: Doctor, Doctor
+# character: Vader, Darth Vader, 000
+# character: Lizzie, Elizabeth II, https:/\/upload.wikimedia.org/wikipedia/commons/6/66/Queen_Elizabeth_II_on_3_June_2019.jpg, \#9cc6c5
 ```
 
-Now that these characters are defined, we can use them to mark up lines as character speech. To do this, simply prefix the line with the character name and a colon, like so:
+Now that these characters are defined, we can use them to mark up lines as character speech. To do this, simply prefix the line with the character identifier and a colon, like so:
 
 ```
 Doctor: Geronimo!
-Darth Vader: Luke, I'm your father!
+Vader: Luke, I'm your father!
 ```
 
 As long as the bot can find a character definition for the name in front of the colon, it will use that to put the line in an embed. Multiple lines by the same character are put into the same embed.
+
+You might be wondering what the point of having an identifier **and** a name is. This simply lets you create multiple character definitions for one character, leaving the displayed name the same. The main use case is to show different facial expressions of a character:
+
+```
+# character: Albert, Albert Einstein, https:\/\/upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/360px-Albert_Einstein_Head.jpg
+# character: Albert cheeky, Albert Einstein, https:\/\/upload.wikimedia.org/wikipedia/en/8/86/Einstein_tongue.jpg
+
+...
+
+Albert: It's me, Albert Einstein
+Albert cheeky: E = mc²
+```
+
+The default way of rendering character speech shows a rather small image of the character to the left of the name. This might be too small in some cases, especially when you want to show facial expressions in the image, as in the example above.
+Therefore, another syntax for character speech exists that lets you choose between three different styles of image sizes. This syntax uses a tag at the end of the speech line, instead of a prefix in the text.
+
+```
+Hello there # speech: Albert, large
+It's me, Albert Einstein # speech: Albert, medium
+E = mc² # speech: Albert cheeky, medium
+Anyway... # speech: Albert
+```
+
+The `speech:` tag is followed by the id of a character and optionally an image size, separated from the id via a comma. There are three sizes available: `small` (the default when no size is provided or when using the prefix syntax), `medium` and `large`.
+Again, using the Embed Builder tool you can get a feel for how this looks. Both `medium` and `large` put the character name in the "Title" field of the embed instead of the "Author"->"name". `medium` puts the character's image URL into the field "Thumbnail"->"url", `large` puts it in "Image"->"url".
 
 ### Choice button colours
 
@@ -130,15 +156,13 @@ By default, buttons for choices are shown in grey. This makes them look quite ne
 
 Discord supports a few more button styles, some of which are available to be used in your stories: "primary" (blue), "secondary" (grey, default), "success" (green) and "danger" (red). To see them in action you can use the [Discord Embed Builder](https://autocode.com/tools/discord/embed-builder/) tool where you can add buttons under "Components".
 
-You can use this to express semantic differences between the choices or to make your story look more alive, but don't go too wild with it. Also consider that colourblind people might not be able to tell the difference between some of the colours, so don't rely on just the colours to tell the choices apart.
+You can use this to express semantic differences between the choices or to make your story look more alive. But don't go too wild with it. Also consider that colourblind people might not be able to tell the difference between some of the colours, so don't rely on just the colours to tell the choices apart.
 
 In your story file you can set a default style for all choice buttons and you can also adjust the style for individual choices.
 
-To give a single choice a different button style, prefix the choice text with (for example) "style-danger:", like so:
+To give a single choice a different button style, use the `button-style` tag on it, like so:
 
-`* [style-danger:Don't click this button!]`
-
-(The reason this is done with this unusual syntax and not **ink** tags is, simply, because **ink** doesn't allow tags on choices.)
+`* [Don't click this button! # button-style: danger]`
 
 To change the default button style for all choices from "secondary" to something else, use a global tag like the following:
 
