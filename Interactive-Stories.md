@@ -147,7 +147,7 @@ E = mc² # speech: Albert cheeky, medium
 Anyway... # speech: Albert
 ```
 
-The `speech:` tag is followed by the id of a character and optionally an image size, separated from the id via a comma. There are three sizes available: `small` (the default when no size is provided or when using the prefix syntax), `medium` and `large`.
+The `speech:` tag is followed by the identifier of a character and optionally an image size, separated from the identifier via a comma. There are three sizes available: `small` (the default when no size is provided or when using the prefix syntax), `medium` and `large`.
 Again, using the Embed Builder tool you can get a feel for how this looks. Both `medium` and `large` put the character name in the "Title" field of the embed instead of the "Author"->"name". `medium` puts the character's image URL into the field "Thumbnail"->"url", `large` puts it in "Image"->"url".
 
 ### Choice button colours
