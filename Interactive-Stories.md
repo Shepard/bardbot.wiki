@@ -18,6 +18,8 @@ When you start a story, the bot will send you a short intro message (together wi
 
 Eventually you will see a number of buttons and the messages stop. This is where the story becomes interactive! It gives you the choice of how to proceed. You can only click only one of the buttons. Once selected, the others will get disabled and the story continues, taking your choice into account.
 
+Sometimes when you click a button, the story will request some textual input from you. A dialog will pop up and you can enter text in a field and then submit the dialog. The story can use that text however it sees fit - for example it might ask you for your name and then later use it to address you with that name. One you submit the dialog, the story will select the button you clicked and continue. You can't generally change the text you entered later on - unless the story asks you for it again.
+
 There is no time-out for playing a story. You can take however long you want to select a button!
 
 Eventually, the story will come to an end, telling you in a short message that you finished the story and giving you the option (via a button) to play it again, if you want. Maybe you can achieve a different outcome this time?
@@ -149,6 +151,33 @@ Anyway... # speech: Albert
 
 The `speech:` tag is followed by the identifier of a character and optionally an image size, separated from the identifier via a comma. There are three sizes available: `small` (the default when no size is provided or when using the prefix syntax), `medium` and `large`.
 Again, using the Embed Builder tool you can get a feel for how this looks. Both `medium` and `large` put the character name in the "Title" field of the embed instead of the "Author"->"name". `medium` puts the character's image URL into the field "Thumbnail"->"url", `large` puts it in "Image"->"url".
+
+### Capturing user input
+
+Using a tag on choices, you can request input from a player when they press the button for that choice. The story will show a dialog where the user can enter text in a field. Once they submit their input, the text they entered is saved in a global variable in the story and then the story continues by selecting that choice.
+
+To achieve this, you
+
+- declare a global variable, giving it a name and an initial value (of type content, so a string),
+- add the `input:` tag to a choice, giving it an input type (`text`) and the name of the variable to fill,
+- and then use the variable as you see fit after the choice.
+
+Example:
+
+```
+VAR name = ""
+
+May I ask what your name is?
+
+* [I'd rather not say.]
+  Oh, well, never mind then.
+* [Sure, my name is... # input: text, name]
+  Nice to meet you, {name}!
+```
+
+For now, only the input type `text` is available. This will prompt the user to enter text in a single line text field which is (currently) limited to 250 characters. If the variable already had some text stored in it when the user clicks the choice button, then the text field presented to the user will have that text prefilled into it.
+
+The text of the choice is used as a label for the input field in the dialog. Note that you can only use one input tag on a choice.
 
 ### Choice button colours
 
