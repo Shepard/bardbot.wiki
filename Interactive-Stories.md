@@ -158,7 +158,7 @@ Using a tag on choices, you can request input from a player when they press the 
 
 To achieve this, you
 
-- declare a global variable, giving it a name and an initial value (of type content, so a string),
+- declare a [global variable](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md#1-global-variables), giving it a name and an initial value (of type content, so a string),
 - add the `input:` tag to a choice, giving it an input type (`text`) and the name of the variable to fill,
 - and then use the variable as you see fit after the choice.
 
