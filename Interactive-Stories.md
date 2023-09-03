@@ -10,6 +10,8 @@ But if you want to see which (other) stories are available to play in a server f
 
 Apart from starting stories by pressing buttons, you can also start a specific story using the `/story start` command. Again, the `title` parameter lets you search through the list of stories to pick one.
 
+Some stories might be more hidden and not available to play this way. For example, you might not find them using `/story show`. The post with the play button for them might be in a hidden channel. Or you might only be able to see them when they get recommended to you at the end of another story.
+
 ### Playing
 
 Stories are a single-player experience. Playing them happens entirely in your direct messages (DMs). For this reason it is important that the bot is allowed to contact you via DMs. If you haven't changed any settings, this should work fine. However if the bot can't DM you, check the following: In the server where you are interacting with the bot, open the server's menu (where the server name is above the channel list), select "Privacy Settings" and make sure "Direct Messages" is activated (and potentially "Message Requests" as well). On mobile, these switches are found directly in the server's menu. Also, make sure you haven't blocked the bot.
@@ -18,7 +20,7 @@ When you start a story, the bot will send you a short intro message (together wi
 
 Eventually you will see a number of buttons and the messages stop. This is where the story becomes interactive! It gives you the choice of how to proceed. You can only click only one of the buttons. Once selected, the others will get disabled and the story continues, taking your choice into account.
 
-Sometimes when you click a button, the story will request some textual input from you. A dialog will pop up and you can enter text in a field and then submit the dialog. The story can use that text however it sees fit - for example it might ask you for your name and then later use it to address you with that name. One you submit the dialog, the story will select the button you clicked and continue. You can't generally change the text you entered later on - unless the story asks you for it again.
+Sometimes when you click a button, the story will request some textual input from you. A dialog will pop up and you can enter text in a field and then submit the dialog. The story can use that text however it sees fit - for example it might ask you for your name and then later use it to address you with that name. Once you submit the dialog, the story will select the button you clicked and continue. You can't generally change the text you entered later on - unless the story asks you for it again.
 
 There is no time-out for playing a story. You can take however long you want to select a button!
 
@@ -41,7 +43,7 @@ Did you play some existing story and got an appetite for creating your own? You 
 ### **ink** stories
 
 Stories are written in [**ink**](https://www.inklestudios.com/ink/), a language developed by indie game studio [Inkle](https://www.inklestudios.com/) for their own games.
-They have a [beginner's guide](https://www.inklestudios.com/ink/web-tutorial/) for writing stories for the Web which you can use as a starting point (ignore everything under "Exporting for web" as it doesn't apply to playing stories with this bot). If you want to dive deeper into the possibilities of the syntax you can read the [full guide](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md) - it does get quite technical though!
+They have a [beginner's guide](https://www.inklestudios.com/ink/web-tutorial/) for writing stories for the Web which you can use as a starting point (ignore everything under "Exporting for web" as it doesn't apply to playing stories with this bot). If you want to dive deeper into the possibilities of the syntax, you can read the [full guide](https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md) - it does get quite technical though!
 
 On top of the **ink** syntax the bot accepts some additional embedded syntax described below that makes use of the possibilities of Discord to make playing stories there feel a bit more native and exciting.
 
@@ -244,21 +246,27 @@ There's a command-line tool called [inklecate](https://github.com/inkle/ink/rele
 
 All this is just mere theory and hard to visualise if you can't try it out. The best way to test your story is in tools like Inky (and inklewriter). All the additional syntax described here, however, will not show up as desired in Inky. You need to playtest that with the bot on Discord!
 
-You will need the help of the server admin for this step (unless you're the admin yourself). Once you give them your compiled story file, they can upload it to the server. Before they press the "Publish" button to release the story and post it publicly, the story will be in a "testing" stage. In this state, only you and the server admin can see the story (provided they set you as the "owner" of the story). This allows you to run the story like a normal user, using the `/story start` command.
+You will need the help of the server admin for this step (unless you're the admin yourself). Once you give them your compiled story file, they can upload it to the server. Before they press the "Publish story..." button to release the story and post it publicly, the story will be in a "testing" stage. In this state, only you and the server admin can see the story (provided they set you as the "owner" of the story). This allows you to run the story like a normal user, using the `/story start` command.
 
-You can make changes to your story if necessary and send them a new file which they can use to [replace the existing file](#editing-existing-stories) of the story. Hopefully, this gives you enough opportunity to see you story in action and work out all the kinks before the story is eventually published.
+You can make changes to your story if necessary and send them a new file which they can use to [replace the existing file](#editing-existing-stories) of the story. Hopefully, this gives you enough opportunity to see your story in action and work out all the kinks before the story is eventually published.
 
 ### Finding out about problems
 
 Even if you extensively playtested your story, some issues might slip through. While users are playing your story, the story engine might encounter some problems with it. In this case it will look up who is set as the "owner" of the story and send a report about the problems to that person via DMs.
 
-Types of problems to expect are: warnings and errors reported by the **ink** engine; more than 25 choices being present at once; the **ink** engine taking too long to calculate the next steps - this can be an indication of an infinite loop in your code. You will only receive one report for each category of error, even if the same type of problem appears in other places of the story - to make sure you're not spammed with DMs when lots of people play the story.
+Types of problems to expect are:
+
+- warnings and errors reported by the **ink** engine,
+- more than 25 choices being present at once,
+- the **ink** engine taking too long to calculate the next steps - this can be an indication of an infinite loop in your code.
+
+You will only receive one report for each category of error, even if the same type of problem appears in other places of the story - to make sure you're not spammed with DMs when lots of people play the story.
 
 In many of those situations the playthrough will be stopped for the user as the story is considered broken. You will need to fix the problem and provide a new file that the server admin can use to [replace the existing story file](#editing-existing-stories) with. This will reset all reports and you will be able to receive DMs about problems again.
 
 ## Adding stories to your server
 
-As a server admin, you can add stories to a server using the `/manage-stories` commands. Technically everyone with the "Manage Server" permission can do this - or anyone who has been given access to the command in the server's "Integrations" settings.
+As a server admin, you can add stories to a server using the `/manage-stories` commands. Technically everyone with the "Manage Server" permission can do this - or anyone who has been given access to the command in the server's "Integrations" settings. It is not recommended to hand out this permission to everyone though as you are responsible for the content in your server.
 
 ### Uploading stories
 
@@ -268,16 +276,42 @@ The second, optional, parameter `owner` lets you set the owner of the story. Thi
 
 Once uploaded, the bot will check a few things: the [upload limit of 10 MB](#limitations), if the story has the right file type, if the story file is a valid **ink** story and can at least be started, and if it contains any [metadata](#metadata). If sufficient metadata is found in the story file, the story will immediately go to the "testing" stage where it can be playtested (by you and the owner) before being published. If not enough metadata was found, you will be asked to provide it first. You can fill out some text fields in a modal dialog to describe the story. The title is the only required field. All metadata can still be changed at a later stage.
 
-Not that the titles of the stories in your server need to be unique. Also, you can only have up to 25 stories in a server.
+Note that the titles of the stories in your server need to be unique. Also, you can only have up to 25 stories in a server.
 
-Once you're ready to publish the story (if the owner has playtested it enough), you can do this by pressing the "Publish story" button. Publishing a story makes it appear in lists for every server member when using the `/story` command. It will also make a public post in the channel where the button was pressed, which lets users see that the story exists and provides a button for them to easily start playing it. If you don't want this post to appear in the channel where you started creating the story, you can use the command `/manage-stories show` in the desired channel, select your story and then use the publish button in the reply that appears.
+### Publishing stories
+
+Once you're ready to publish the story (if the owner has playtested it enough), you can do this by pressing the "Publish story..." button. This will lead to a message which gives you a few options how and where to publish the story. By default, publishing a story makes it appear in lists for every server member when using the `/story` command. It will also make a public post in the current channel, which lets users see that the story exists and provides a button for them to easily start playing it.
+
+Options for publishing are:
+
+- Via a drop-down you can select if you want the story to be listed or unlisted. Unlisted stories will not be available in this list of stories when using the `/story start` or `/story show` commands. So they cannot be started that way.
+- Via another drop-down you can choose a channel where the bot should post about the story, if you don't want the post to appear in the current channel. (Alternatively, you can go to another channel, use the `/manage-stories show` command there, select your story and go into the publishing process there.) Maybe you want to have the post in a hidden channel that players will only get access to later, if they get assigned a certain role by you?
+- The button "Publish and post" will make the story playable by others and will make the bot post a message about it. The default message has a random text by the bot, a box showing the story with its author, title and teaser text information and a "Start playing" button.
+- The button "Publish with custom message post" opens a modal dialog with a text field. Here you can optionally enter a custom message or leave the text field empty and press "Submit". This will make the bot post a message using just the custom message text you entered (if any) and the "Start playing" button. There will be no random text by the bot and no box with other story information.
+- The button "Publish and don't post" will make the story playable by others, but the bot will not make any post about it. (And so, the channel selection drop-down is ignored for this.) If the story is set to "Listed", people will still be able to find it using `/story start` or `/story show`. If not, then there is no way for anyone to start the story for now. You can still make the bot post about it later on. Or you can use [story suggestions](#suggesting-other-stories) to lead people from one story into another.
 
 ### Viewing and managing existing stories
 
 `/manage-stories show` will list all stories that exist on the server and that at least have a title (so they are either in the "testing" stage or already published). You can use the `title` parameter of the command to see details about a specific story or you can use the select menu below the list to get the same thing.
 
-The detailed view has some administrative buttons. You can change its metadata. If the story is in testing, you can start a playtest or publish it. And finally, you can delete the story. Stories in testing will be deleted immediately by pressing the button. Stories that have already been published are a bit more protected. The story will initially be hidden once you press the button, and all plays by users will be stopped. You will be provided with an undo button which will bring the story back. If you don't undo the delete, the story will be properly deleted after about a day. Note that the story's title is still reserved during that time, so you can't upload another story with the same title until it is fully deleted. You also can't create additional stories if you're at the limit of 25, until the story is fully deleted.
+The detailed view has some administrative buttons:
+
+- You can change its metadata.
+- You can change if it is listed or not.
+- You can set up [suggested stories](#suggesting-other-stories).
+- If the story is in testing, you can start a playtest or publish it.
+- If it is published, you can post it.
+- And finally, you can delete the story.
+
+Stories in testing will be deleted immediately by pressing the button. Stories that have already been published are a bit more protected. The story will initially be hidden once you press the button, and all plays by users will be stopped. You will be provided with an undo button which will bring the story back. If you don't undo the delete, the story will be properly deleted after about a day. Note that the story's title is still reserved during that time, so you can't upload another story with the same title until it is fully deleted. You also can't create additional stories if you're at the limit of 25, until the story is fully deleted.
+
+### Suggesting other stories.
+
+You can create a connection between two stories such that when a player finishes one, they get presented with a message and button to start the other. This is called a suggestion.
+(This is, by the way, the only way for players to start playing stories that have been published unlisted and without a post.)
+
+Pressing the button "Setup suggested stories" in the detailed view of a story brings up a message that lets you set up such suggestions. Initially you see a drop-down where you can select another story that you want to suggest to the player after they finished the current one. Once you selected one, a modal dialog opens that lets you enter an optional message to go along with your suggestion. If you leave this empty, the bot will automatically pick a random predefined message when suggesting the story. After confirming the dialog, your suggestion is saved and you see a preview of how it will look to the player. You have some buttons for editing the suggestion (which brings up the modal dialog again), deleting the suggestion (which happens immediately without confirmation) or simply going back to the initial message. The initial message is now updated to show which stories are currently set up as suggested. There you can either select another story to be suggested (with the first drop-down) or select one of the existing suggestions in the second drop-down in other to edit it.
 
 ### Editing existing stories
 
-Finally, `/manage-stories edit` lets you edit the story: you can replace its story file (if the owner provided you with a fixed one after playtesting for example) and you can change the owner. Replacing the story file will stop all running plays (as they might otherwise end up in an invalid state). Replacing the story file or changing the owner will also reset reports for the story, so already [reported problems](#finding-out-about-problems) will be reported again.
+Finally, `/manage-stories edit` lets you edit a story: you can replace its story file (if the owner provided you with a fixed one after playtesting for example) and you can change the owner. Replacing the story file will stop all running plays (as they might otherwise end up in an invalid state). Replacing the story file or changing the owner will also reset reports for the story, so already [reported problems](#finding-out-about-problems) will be reported again.
